@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GS Store - Galatasaray Taraftar Mağazası Satış ve Stok Yönetim Sistemi">
+  <title>GS Store - Taraftar Mağazası Yönetim Paneli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🦁</span>
+      <h2>GS Store</h2>
+      <p>Yönetim Paneli</p>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="dashboard" class="active"><span class="nav-icon">📊</span> Dashboard</a></li>
+      <li><a href="#" data-page="urunler"><span class="nav-icon">👕</span> Ürünler</a></li>
+      <li><a href="#" data-page="kategoriler"><span class="nav-icon">📂</span> Kategoriler</a></li>
+      <li><a href="#" data-page="musteriler"><span class="nav-icon">👥</span> Müşteriler</a></li>
+      <li><a href="#" data-page="siparisler"><span class="nav-icon">🛒</span> Siparişler</a></li>
+      <li><a href="#" data-page="stok"><span class="nav-icon">📦</span> Stok Yönetimi</a></li>
+      <li><a href="#" data-page="personel"><span class="nav-icon">💼</span> Personel</a></li>
+      <li><a href="#" data-page="tedarikcilar"><span class="nav-icon">🚚</span> Tedarikçiler</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ========== DASHBOARD ========== -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>📊 Dashboard</h1>
+          <p>Mağaza genel durumu ve istatistikler</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="dashboard-stats">
+        <div class="stat-card gold">
+          <div class="stat-icon">👕</div>
+          <div class="stat-info">
+            <h3 id="stat-urun">-</h3>
+            <p>Toplam Ürün</p>
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3 id="stat-musteri">-</h3>
+            <p>Toplam Müşteri</p>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">🛒</div>
+          <div class="stat-info">
+            <h3 id="stat-siparis">-</h3>
+            <p>Toplam Sipariş</p>
+          </div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <h3 id="stat-gelir">-</h3>
+            <p>Toplam Gelir</p>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info">
+            <h3 id="stat-bekleyen">-</h3>
+            <p>Bekleyen Sipariş</p>
+          </div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <h3 id="stat-dusukstok">-</h3>
+            <p>Düşük Stok Uyarısı</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>⚠️ Düşük Stok Ürünleri</h3>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Stok</th>
+                <th>Min. Stok</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="low-stock-table-body">
+              <tr class="empty-row"><td colspan="5">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ÜRÜNLER ========== -->
+    <section id="page-urunler" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>👕 Ürünler</h1>
+          <p>Ürün kataloğunu yönetin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showUrunForm()">+ Yeni Ürün</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Ürün Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-urunler" placeholder="Ürün ara..." oninput="searchTable('urunler')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-urunler">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Fiyat</th>
+                <th>Stok</th>
+                <th>Min. Stok</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="urunler-table-body">
+              <tr class="empty-row"><td colspan="7">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== KATEGORİLER ========== -->
+    <section id="page-kategoriler" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>📂 Kategoriler</h1>
+          <p>Ürün kategorilerini yönetin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showKategoriForm()">+ Yeni Kategori</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Kategori Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-kategoriler" placeholder="Kategori ara..." oninput="searchTable('kategoriler')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-kategoriler">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Kategori Adı</th>
+                <th>Açıklama</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="kategoriler-table-body">
+              <tr class="empty-row"><td colspan="4">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MÜŞTERİLER ========== -->
+    <section id="page-musteriler" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>👥 Müşteriler</h1>
+          <p>Müşteri kayıtlarını yönetin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showMusteriForm()">+ Yeni Müşteri</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Müşteri Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-musteriler" placeholder="Müşteri ara..." oninput="searchTable('musteriler')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-musteriler">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Telefon</th>
+                <th>Adres</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="musteriler-table-body">
+              <tr class="empty-row"><td colspan="6">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SİPARİŞLER ========== -->
+    <section id="page-siparisler" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>🛒 Siparişler</h1>
+          <p>Sipariş yönetimi ve takibi</p>
+        </div>
+        <button class="btn btn-primary" onclick="showSiparisForm()">+ Yeni Sipariş</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Sipariş Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-siparisler" placeholder="Sipariş ara..." oninput="searchTable('siparisler')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-siparisler">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Müşteri</th>
+                <th>Personel</th>
+                <th>Tarih</th>
+                <th>Toplam</th>
+                <th>Durum</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="siparisler-table-body">
+              <tr class="empty-row"><td colspan="7">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Order Detail Panel -->
+      <div id="siparis-detay-panel" class="order-detail-panel hidden">
+        <div class="detail-header">
+          <h3>📋 Sipariş Detayı — <span id="detay-siparis-id"></span></h3>
+          <button class="btn btn-secondary btn-sm" onclick="closeSiparisDetay()">✕ Kapat</button>
+        </div>
+        <div class="detail-meta" id="detay-meta"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Sipariş Kalemleri</h3>
+            <button class="btn btn-primary btn-sm" onclick="showSiparisDetayItemForm()">+ Kalem Ekle</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Birim Fiyat</th>
+                  <th>Adet</th>
+                  <th>Toplam</th>
+                  <th style="text-align:right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="siparis-detay-items-body">
+                <tr class="empty-row"><td colspan="5">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STOK YÖNETİMİ ========== -->
+    <section id="page-stok" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>📦 Stok Yönetimi</h1>
+          <p>Stok durumu ve hareketlerini takip edin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showStokHareketiForm()">+ Stok Hareketi</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="stok-durumu" onclick="switchStokTab('stok-durumu')">📊 Stok Durumu</button>
+        <button class="tab-btn" data-tab="stok-hareketleri" onclick="switchStokTab('stok-hareketleri')">📋 Stok Hareketleri</button>
+      </div>
+
+      <!-- Tab: Stok Durumu -->
+      <div class="tab-content active" id="tab-stok-durumu">
+        <div class="card">
+          <div class="card-header">
+            <h3>Mevcut Stok Durumu</h3>
+            <div class="search-container">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="search-stok-durumu" placeholder="Ürün ara..." oninput="searchTable('stok-durumu')">
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-stok-durumu">
+              <thead>
+                <tr>
+                  <th>Ürün Adı</th>
+                  <th>Kategori</th>
+                  <th>Mevcut Stok</th>
+                  <th>Min. Stok</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="stok-durumu-table-body">
+                <tr class="empty-row"><td colspan="5">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Stok Hareketleri -->
+      <div class="tab-content" id="tab-stok-hareketleri">
+        <div class="card">
+          <div class="card-header">
+            <h3>Stok Hareketleri Geçmişi</h3>
+            <div class="search-container">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="search-stok-hareketleri" placeholder="Hareket ara..." oninput="searchTable('stok-hareketleri')">
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-stok-hareketleri">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Ürün</th>
+                  <th>Tür</th>
+                  <th>Miktar</th>
+                  <th>Tedarikçi</th>
+                  <th>Tarih</th>
+                  <th style="text-align:right">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="stok-hareketleri-table-body">
+                <tr class="empty-row"><td colspan="7">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PERSONEL ========== -->
+    <section id="page-personel" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>💼 Personel</h1>
+          <p>Çalışan bilgilerini yönetin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showPersonelForm()">+ Yeni Personel</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Personel Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-personel" placeholder="Personel ara..." oninput="searchTable('personel')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-personel">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Pozisyon</th>
+                <th>Telefon</th>
+                <th>E-posta</th>
+                <th>Maaş</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="personel-table-body">
+              <tr class="empty-row"><td colspan="7">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TEDARİKÇİLER ========== -->
+    <section id="page-tedarikcilar" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>🚚 Tedarikçiler</h1>
+          <p>Tedarikçi bilgilerini yönetin</p>
+        </div>
+        <button class="btn btn-primary" onclick="showTedarikciForm()">+ Yeni Tedarikçi</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Tedarikçi Listesi</h3>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-tedarikcilar" placeholder="Tedarikçi ara..." oninput="searchTable('tedarikcilar')">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="table-tedarikcilar">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Firma Adı</th>
+                <th>Yetkili</th>
+                <th>Telefon</th>
+                <th>E-posta</th>
+                <th>Adres</th>
+                <th style="text-align:right">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="tedarikcilar-table-body">
+              <tr class="empty-row"><td colspan="7">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GS Store Proje Raporu - Hakan Yavuz</title>
+    <style>
+        :root {
+            --gs-red: #C8102E;
+            --gs-gold: #FDB813;
+            --dark-bg: #0f0f1a;
+            --card-bg: #1a1a2e;
+            --text-color: #f1f1f1;
+            --text-muted: #a0a0b0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .cover {
+            text-align: center;
+            padding: 100px 0;
+            border-bottom: 2px solid var(--gs-red);
+            margin-bottom: 60px;
+        }
+        .logo {
+            font-size: 2rem;
+            color: var(--gs-gold);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        h1 {
+            color: var(--gs-red);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gs-gold);
+            margin-bottom: 60px;
+            font-weight: 500;
+        }
+        .student-info {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--gs-red);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 60px;
+        }
+        .student-info h3 {
+            margin: 0 0 10px 0;
+            color: var(--gs-gold);
+        }
+        .student-info p {
+            margin: 5px 0;
+            font-size: 1.1rem;
+        }
+        .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        h2 {
+            color: var(--gs-gold);
+            border-bottom: 1px solid rgba(253, 184, 19, 0.2);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            font-size: 1.8rem;
+        }
+        h3 {
+            color: var(--gs-red);
+            margin-top: 30px;
+        }
+        p, li {
+            color: #d1d1d1;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .badge {
+            background-color: var(--gs-red);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        th {
+            background-color: var(--gs-red);
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        pre {
+            background-color: #08080f;
+            border: 1px solid rgba(200, 16, 46, 0.3);
+            border-left: 4px solid var(--gs-red);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #e0e0e0;
+        }
+        .ss-placeholder {
+            border: 2px dashed var(--gs-gold);
+            background-color: rgba(253, 184, 19, 0.05);
+            padding: 40px;
+            text-align: center;
+            border-radius: 4px;
+            margin: 20px 0;
+            color: var(--gs-gold);
+            font-weight: bold;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--gs-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid var(--gs-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- KAPAK -->
+        <div class="cover">
+            <div class="logo">🦁 GALATASARAY SPOR KULÜBÜ 🦁</div>
+            <h1>GS Store Taraftar Mağazası</h1>
+            <div class="subtitle">Satış ve Stok Otomasyonu Veritabanı Proje Raporu</div>
+            
+            <div class="student-info">
+                <h3>Öğrenci Bilgileri</h3>
+                <p><strong>Ad Soyad:</strong> Hakan Yavuz</p>
+                <p><strong>Öğrenci Numarası:</strong> 23010708050</p>
+                <p><strong>Ders:</strong> BTS304 - Veritabanı Yönetim Sistemleri-II</p>
+            </div>
+            
+            <div class="date">Haziran 2026</div>
+        </div>
+
+        <!-- ADIM 1 -->
+        <section id="adim1">
+            <h2>Adım 1: Proje Senaryosu</h2>
+            <p><strong>GS Store</strong>, Galatasaray Spor Kulübü'nün resmi taraftar ürünleri mağazası zinciridir. Mağazada lisanslı futbol formaları, eşofmanlar, antrenman ürünleri, atkı, bere, şapka, kupa, anahtarlık gibi aksesuarlar ile çocuk ve ev-yaşam ürünleri satılmaktadır. Bu proje kapsamında geliştirilen otomasyon sistemi, bir GS Store şubesinin veya genel merkez depolarının ürün yönetimini, kategorizasyonunu, stok giriş-çıkış işlemlerini, tedarikçi yönetimini, müşteri siparişlerini ve satışları yöneten personel operasyonlarını otomatize etmek amacıyla tasarlanmıştır.</p>
+            <p>Sistemin ana işleyiş senaryosu şu şekildedir:</p>
+            <ul>
+                <li><strong>Müşteriler:</strong> Sistem üzerinde kayıtlıdır. Ad, soyad, e-posta, telefon ve adres bilgileri tutulur.</li>
+                <li><strong>Ürünler ve Kategoriler:</strong> Tüm ürünler kategorilendirilmiş olup fiyat, beden, renk gibi varyasyonlarla saklanır.</li>
+                <li><strong>Tedarikçiler ve Stok Hareketleri:</strong> Tedarikçilerden gelen mallar stok girişi olarak kaydedilir. Sipariş oluşturulduğunda stoklar otomatik düşer.</li>
+                <li><strong>Personeller:</strong> Satışları onaylayan ve mağazada çalışan kişileri temsil eder.</li>
+                <li><strong>Siparişler:</strong> Sipariş detayı girildiğinde otomatik çalışan tetikleyicilerle (trigger) stoklar güncellenir ve toplam sipariş tutarları hesaplanır.</li>
+            </ul>
+        </section>
+
+        <!-- ADIM 2 -->
+        <section id="adim2">
+            <h2>Adım 2: Varlık İlişki (ER) Diyagramı ve İlişkiler</h2>
+            
+            <h3>2.1. Varlıklar ve Nitelikleri</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Varlık Adı</th>
+                        <th>Birincil Anahtar (PK)</th>
+                        <th>Nitelikler ve Kısıtlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kategoriler</strong></td>
+                        <td>KategoriID</td>
+                        <td>KategoriID (PK), KategoriAdi (Unique, Not Null), Aciklama</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Urunler</strong></td>
+                        <td>UrunID</td>
+                        <td>UrunID (PK), UrunAdi, KategoriID (FK), Fiyat, Beden, Renk, Aciklama, GorselURL, AktifMi, EklenmeTarihi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Musteriler</strong></td>
+                        <td>MusteriID</td>
+                        <td>MusteriID (PK), Ad, Soyad, Email (Unique), Telefon, Adres, KayitTarihi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personel</strong></td>
+                        <td>PersonelID</td>
+                        <td>PersonelID (PK), Ad, Soyad, Email (Unique), Telefon, Pozisyon, Maas, IseBaslamaTarihi, AktifMi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tedarikcilar</strong></td>
+                        <td>TedarikciID</td>
+                        <td>TedarikciID (PK), TedarikciAdi, YetkiliKisi, Telefon, Email, Adres</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Siparisler</strong></td>
+                        <td>SiparisID</td>
+                        <td>SiparisID (PK), MusteriID (FK), PersonelID (FK), SiparisTarihi, ToplamTutar, Durum</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SiparisDetay</strong></td>
+                        <td>DetayID</td>
+                        <td>DetayID (PK), SiparisID (FK), UrunID (FK), Miktar, BirimFiyat, ToplamFiyat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>StokHareketleri</strong></td>
+                        <td>HareketID</td>
+                        <td>HareketID (PK), UrunID (FK), TedarikciID (FK), HareketTipi, Miktar, HareketTarihi, Aciklama</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.2. İlişkiler ve Kardinaliteler</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>İlişkili Tablolar</th>
+                        <th>İlişki Tipi</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kategoriler &rarr; Urunler</td>
+                        <td>1:N</td>
+                        <td>Bir kategoride çok sayıda ürün bulunabilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Musteriler &rarr; Siparisler</td>
+                        <td>1:N</td>
+                        <td>Bir müşteri birden fazla sipariş verebilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Personel &rarr; Siparisler</td>
+                        <td>1:N</td>
+                        <td>Bir personel birden fazla siparişi yönetebilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Siparisler &rarr; SiparisDetay</td>
+                        <td>1:N (Cascade)</td>
+                        <td>Bir sipariş silindiğinde detay satırları otomatik silinir.</td>
+                    </tr>
+                    <tr>
+                        <td>Urunler &rarr; SiparisDetay</td>
+                        <td>1:N</td>
+                        <td>Bir ürün birden çok siparişte satılabilir.</td>
+                    </tr>
+                    <tr>
+                        <td>Urunler &rarr; StokHareketleri</td>
+                        <td>1:N</td>
+                        <td>Bir ürünün birden çok stok girdisi/çıktısı olabilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.3. ER Diyagramı Görseli</h3>
+            <div class="ss-placeholder">
+                [LÜTFEN BURAYA VERİTABANININ ER DİYAGRAMI EKRAN GÖRÜNTÜSÜNÜ EKLEYİNİZ]<br>
+                (MySQL Workbench EER Diagram görüntüsü)
+            </div>
+        </section>
+
+        <!-- ADIM 3 -->
+        <section id="adim3">
+            <h2>Adım 3: Fiziksel Tasarım ve SQL Kodları</h2>
+            
+            <h3>3.1. Tablo Oluşturma Scripti (01_create_database.sql)</h3>
+            <pre><code>-- ============================================================
+-- GS STORE - GALATASARAY FAN MAĞAZASI VERİTABANI
+-- Dosya: 01_create_database.sql
+-- Açıklama: Veritabanı ve tüm tabloların oluşturulması
+-- Tarih: 2026-05-31
+-- ============================================================
+
+-- Mevcut veritabanını sil ve yeniden oluştur
+DROP DATABASE IF EXISTS gsstore;
+CREATE DATABASE gsstore
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_general_ci;
+
+USE gsstore;
+
+-- ============================================================
+-- TABLO 1: Kategoriler
+-- Ürün kategorilerini tutar (Formalar, Aksesuar vb.)
+-- ============================================================
+CREATE TABLE Kategoriler (
+    KategoriID   INT           AUTO_INCREMENT,
+    KategoriAdi  VARCHAR(100)  NOT NULL UNIQUE,
+    Aciklama     TEXT          NULL,
+    PRIMARY KEY (KategoriID)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Ürün kategorileri tablosu';
+
+-- ============================================================
+-- TABLO 2: Urunler
+-- Mağazada satılan tüm ürünlerin bilgilerini tutar
+-- ============================================================
+CREATE TABLE Urunler (
+    UrunID        INT            AUTO_INCREMENT,
+    UrunAdi       VARCHAR(200)   NOT NULL,
+    KategoriID    INT            NOT NULL,
+    Fiyat         DECIMAL(10,2)  NOT NULL,
+    Beden         VARCHAR(20)    NULL,
+    Renk          VARCHAR(50)    NULL,
+    Aciklama      TEXT           NULL,
+    GorselURL     VARCHAR(500)   NULL,
+    AktifMi       BOOLEAN        NOT NULL DEFAULT TRUE,
+    EklenmeTarihi DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (UrunID),
+    CONSTRAINT fk_urunler_kategori
+        FOREIGN KEY (KategoriID) REFERENCES Kategoriler(KategoriID)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT chk_urunler_fiyat
+        CHECK (Fiyat &gt; 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Ürünler tablosu';
+
+-- ============================================================
+-- TABLO 3: Musteriler
+-- Mağaza müşterilerinin bilgilerini tutar
+-- ============================================================
+CREATE TABLE Musteriler (
+    MusteriID   INT           AUTO_INCREMENT,
+    Ad          VARCHAR(50)   NOT NULL,
+    Soyad       VARCHAR(50)   NOT NULL,
+    Email       VARCHAR(100)  NULL UNIQUE,
+    Telefon     VARCHAR(20)   NULL,
+    Adres       TEXT          NULL,
+    KayitTarihi DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (MusteriID)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Müşteriler tablosu';
+
+-- ============================================================
+-- TABLO 4: Personel
+-- Mağaza çalışanlarının bilgilerini tutar
+-- ============================================================
+CREATE TABLE Personel (
+    PersonelID       INT           AUTO_INCREMENT,
+    Ad               VARCHAR(50)   NOT NULL,
+    Soyad            VARCHAR(50)   NOT NULL,
+    Email            VARCHAR(100)  NULL UNIQUE,
+    Telefon          VARCHAR(20)   NULL,
+    Pozisyon         VARCHAR(50)   NOT NULL,
+    Maas             DECIMAL(10,2) NULL,
+    IseBaslamaTarihi DATE          NOT NULL,
+    AktifMi          BOOLEAN       NOT NULL DEFAULT TRUE,
+    PRIMARY KEY (PersonelID),
+    CONSTRAINT chk_personel_maas
+        CHECK (Maas &gt;= 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Personel tablosu';
+
+-- ============================================================
+-- TABLO 5: Tedarikcilar
+-- Ürün tedarikçilerinin bilgilerini tutar
+-- ============================================================
+CREATE TABLE Tedarikcilar (
+    TedarikciID  INT           AUTO_INCREMENT,
+    TedarikciAdi VARCHAR(200)  NOT NULL,
+    YetkiliKisi  VARCHAR(100)  NULL,
+    Telefon      VARCHAR(20)   NULL,
+    Email        VARCHAR(100)  NULL,
+    Adres        TEXT          NULL,
+    PRIMARY KEY (TedarikciID)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Tedarikçiler tablosu';
+
+-- ============================================================
+-- TABLO 6: Siparisler
+-- Müşteri siparişlerinin ana bilgilerini tutar
+-- ============================================================
+CREATE TABLE Siparisler (
+    SiparisID    INT            AUTO_INCREMENT,
+    MusteriID    INT            NOT NULL,
+    PersonelID   INT            NOT NULL,
+    SiparisTarihi DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ToplamTutar  DECIMAL(12,2)  NOT NULL DEFAULT 0,
+    Durum        VARCHAR(30)    NOT NULL DEFAULT 'Beklemede',
+    PRIMARY KEY (SiparisID),
+    CONSTRAINT fk_siparisler_musteri
+        FOREIGN KEY (MusteriID) REFERENCES Musteriler(MusteriID)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_siparisler_personel
+        FOREIGN KEY (PersonelID) REFERENCES Personel(PersonelID)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT chk_siparisler_durum
+        CHECK (Durum IN ('Beklemede', 'Hazirlaniyor', 'Kargoda', 'TeslimEdildi', 'IptalEdildi'))
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Siparişler tablosu';
+
+-- ============================================================
+-- TABLO 7: SiparisDetay
+-- Her siparişin ürün detaylarını tutar (sipariş kalemleri)
+-- ============================================================
+CREATE TABLE SiparisDetay (
+    DetayID     INT            AUTO_INCREMENT,
+    SiparisID   INT            NOT NULL,
+    UrunID      INT            NOT NULL,
+    Miktar      INT            NOT NULL,
+    BirimFiyat  DECIMAL(10,2)  NOT NULL,
+    ToplamFiyat DECIMAL(12,2)  NOT NULL,
+    PRIMARY KEY (DetayID),
+    CONSTRAINT fk_siparisdetay_siparis
+        FOREIGN KEY (SiparisID) REFERENCES Siparisler(SiparisID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_siparisdetay_urun
+        FOREIGN KEY (UrunID) REFERENCES Urunler(UrunID)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT chk_siparisdetay_miktar
+        CHECK (Miktar &gt; 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Sipariş detayları tablosu';
+
+-- ============================================================
+-- TABLO 8: StokHareketleri
+-- Ürün stok giriş/çıkış/iade hareketlerini tutar
+-- ============================================================
+CREATE TABLE StokHareketleri (
+    HareketID     INT          AUTO_INCREMENT,
+    UrunID        INT          NOT NULL,
+    TedarikciID   INT          NULL,
+    HareketTipi   VARCHAR(20)  NOT NULL,
+    Miktar        INT          NOT NULL,
+    HareketTarihi DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Aciklama      TEXT         NULL,
+    PRIMARY KEY (HareketID),
+    CONSTRAINT fk_stok_urun
+        FOREIGN KEY (UrunID) REFERENCES Urunler(UrunID)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_stok_tedarikci
+        FOREIGN KEY (TedarikciID) REFERENCES Tedarikcilar(TedarikciID)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL,
+    CONSTRAINT chk_stok_hareket_tipi
+        CHECK (HareketTipi IN ('Giris', 'Cikis', 'Iade')),
+    CONSTRAINT chk_stok_miktar
+        CHECK (Miktar &gt; 0)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4
+  COLLATE = utf8mb4_general_ci
+  COMMENT = 'Stok hareketleri tablosu';
+
+-- ============================================================
+-- İNDEKSLER
+-- Sık kullanılan sorgular için performans indeksleri
+-- ============================================================
+
+-- Ürünler tablosu indeksleri
+CREATE INDEX idx_urunler_kategori ON Urunler(KategoriID);
+CREATE INDEX idx_urunler_aktif ON Urunler(AktifMi);
+
+-- Siparişler tablosu indeksleri
+CREATE INDEX idx_siparisler_musteri ON Siparisler(MusteriID);
+CREATE INDEX idx_siparisler_personel ON Siparisler(PersonelID);
+CREATE INDEX idx_siparisler_durum ON Siparisler(Durum);
+CREATE INDEX idx_siparisler_tarih ON Siparisler(SiparisTarihi);
+
+-- SiparisDetay tablosu indeksleri
+CREATE INDEX idx_siparisdetay_siparis ON SiparisDetay(SiparisID);
+CREATE INDEX idx_siparisdetay_urun ON SiparisDetay(UrunID);
+
+-- StokHareketleri tablosu indeksleri
+CREATE INDEX idx_stok_urun ON StokHareketleri(UrunID);
+CREATE INDEX idx_stok_tedarikci ON StokHareketleri(TedarikciID);
+CREATE INDEX idx_stok_hareket_tipi ON StokHareketleri(HareketTipi);
+
+-- ============================================================
+-- Veritabanı ve tüm tablolar başarıyla oluşturuldu!
+-- ============================================================
+SELECT 'GS Store veritabanı ve tablolar başarıyla oluşturuldu!' AS Mesaj;
+</code></pre>
+
+            <h3>3.2. Stored Procedure'ler (02_stored_procedures.sql)</h3>
+            <pre><code>-- ============================================================
+-- GS STORE - GALATASARAY FAN MAĞAZASI VERİTABANI
+-- Dosya: 02_stored_procedures.sql
+-- Açıklama: Tüm saklı yordamlar (Stored Procedures)
+-- Tarih: 2026-05-31
+-- ============================================================
+
+USE gsstore;
+
+-- ************************************************************
+-- KATEGORİLER TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_KategoriEkle
+-- Yeni bir kategori ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_KategoriEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_KategoriEkle(
+    IN p_KategoriAdi VARCHAR(100),
+    IN p_Aciklama    TEXT
+)
+BEGIN
+    INSERT INTO Kategoriler (KategoriAdi, Aciklama)
+    VALUES (p_KategoriAdi, p_Aciklama);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Kategoriler WHERE KategoriID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_KategoriGuncelle
+-- Belirtilen kategoriyi günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_KategoriGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_KategoriGuncelle(
+    IN p_KategoriID  INT,
+    IN p_KategoriAdi VARCHAR(100),
+    IN p_Aciklama    TEXT
+)
+BEGIN
+    UPDATE Kategoriler
+    SET KategoriAdi = p_KategoriAdi,
+        Aciklama    = p_Aciklama
+    WHERE KategoriID = p_KategoriID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_KategoriSil
+-- Belirtilen kategoriyi siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_KategoriSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_KategoriSil(
+    IN p_KategoriID INT
+)
+BEGIN
+    DELETE FROM Kategoriler
+    WHERE KategoriID = p_KategoriID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_KategorileriListele
+-- Tüm kategorileri listeler (ID'ye göre azalan sıralama)
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_KategorileriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_KategorileriListele()
+BEGIN
+    SELECT
+        KategoriID,
+        KategoriAdi,
+        Aciklama
+    FROM Kategoriler
+    ORDER BY KategoriID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- ÜRÜNLER TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_UrunEkle
+-- Yeni bir ürün ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_UrunEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_UrunEkle(
+    IN p_UrunAdi    VARCHAR(200),
+    IN p_KategoriID INT,
+    IN p_Fiyat      DECIMAL(10,2),
+    IN p_Beden      VARCHAR(20),
+    IN p_Renk       VARCHAR(50),
+    IN p_Aciklama   TEXT,
+    IN p_GorselURL  VARCHAR(500)
+)
+BEGIN
+    INSERT INTO Urunler (UrunAdi, KategoriID, Fiyat, Beden, Renk, Aciklama, GorselURL)
+    VALUES (p_UrunAdi, p_KategoriID, p_Fiyat, p_Beden, p_Renk, p_Aciklama, p_GorselURL);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Urunler WHERE UrunID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_UrunGuncelle
+-- Belirtilen ürünü günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_UrunGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_UrunGuncelle(
+    IN p_UrunID     INT,
+    IN p_UrunAdi    VARCHAR(200),
+    IN p_KategoriID INT,
+    IN p_Fiyat      DECIMAL(10,2),
+    IN p_Beden      VARCHAR(20),
+    IN p_Renk       VARCHAR(50),
+    IN p_Aciklama   TEXT,
+    IN p_GorselURL  VARCHAR(500),
+    IN p_AktifMi    BOOLEAN
+)
+BEGIN
+    UPDATE Urunler
+    SET UrunAdi    = p_UrunAdi,
+        KategoriID = p_KategoriID,
+        Fiyat      = p_Fiyat,
+        Beden      = p_Beden,
+        Renk       = p_Renk,
+        Aciklama   = p_Aciklama,
+        GorselURL  = p_GorselURL,
+        AktifMi    = p_AktifMi
+    WHERE UrunID = p_UrunID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_UrunSil
+-- Belirtilen ürünü siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_UrunSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_UrunSil(
+    IN p_UrunID INT
+)
+BEGIN
+    DELETE FROM Urunler
+    WHERE UrunID = p_UrunID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_UrunleriListele
+-- Tüm ürünleri kategori adı ve stok miktarı ile listeler
+-- Kategoriler tablosu ile JOIN yapılır
+-- StokHareketleri üzerinden stok miktarı hesaplanır
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_UrunleriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_UrunleriListele()
+BEGIN
+    SELECT
+        u.UrunID,
+        u.UrunAdi,
+        k.KategoriAdi,
+        u.Fiyat,
+        u.Beden,
+        u.Renk,
+        u.Aciklama,
+        u.GorselURL,
+        u.AktifMi,
+        u.EklenmeTarihi,
+        IFNULL(
+            SUM(CASE WHEN sh.HareketTipi IN ('Giris', 'Iade') THEN sh.Miktar ELSE 0 END) -
+            SUM(CASE WHEN sh.HareketTipi = 'Cikis' THEN sh.Miktar ELSE 0 END),
+            0
+        ) AS StokMiktari
+    FROM Urunler u
+    INNER JOIN Kategoriler k ON u.KategoriID = k.KategoriID
+    LEFT JOIN StokHareketleri sh ON u.UrunID = sh.UrunID
+    GROUP BY u.UrunID, u.UrunAdi, k.KategoriAdi, u.Fiyat, u.Beden,
+             u.Renk, u.Aciklama, u.GorselURL, u.AktifMi, u.EklenmeTarihi
+    ORDER BY u.UrunID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- MÜŞTERİLER TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_MusteriEkle
+-- Yeni bir müşteri ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_MusteriEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_MusteriEkle(
+    IN p_Ad      VARCHAR(50),
+    IN p_Soyad   VARCHAR(50),
+    IN p_Email   VARCHAR(100),
+    IN p_Telefon VARCHAR(20),
+    IN p_Adres   TEXT
+)
+BEGIN
+    INSERT INTO Musteriler (Ad, Soyad, Email, Telefon, Adres)
+    VALUES (p_Ad, p_Soyad, p_Email, p_Telefon, p_Adres);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Musteriler WHERE MusteriID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_MusteriGuncelle
+-- Belirtilen müşteriyi günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_MusteriGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_MusteriGuncelle(
+    IN p_MusteriID INT,
+    IN p_Ad        VARCHAR(50),
+    IN p_Soyad     VARCHAR(50),
+    IN p_Email     VARCHAR(100),
+    IN p_Telefon   VARCHAR(20),
+    IN p_Adres     TEXT
+)
+BEGIN
+    UPDATE Musteriler
+    SET Ad      = p_Ad,
+        Soyad   = p_Soyad,
+        Email   = p_Email,
+        Telefon = p_Telefon,
+        Adres   = p_Adres
+    WHERE MusteriID = p_MusteriID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_MusteriSil
+-- Belirtilen müşteriyi siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_MusteriSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_MusteriSil(
+    IN p_MusteriID INT
+)
+BEGIN
+    DELETE FROM Musteriler
+    WHERE MusteriID = p_MusteriID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_MusterileriListele
+-- Tüm müşterileri listeler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_MusterileriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_MusterileriListele()
+BEGIN
+    SELECT
+        MusteriID,
+        Ad,
+        Soyad,
+        Email,
+        Telefon,
+        Adres,
+        KayitTarihi
+    FROM Musteriler
+    ORDER BY MusteriID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- PERSONEL TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_PersonelEkle
+-- Yeni bir personel ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_PersonelEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_PersonelEkle(
+    IN p_Ad               VARCHAR(50),
+    IN p_Soyad            VARCHAR(50),
+    IN p_Email            VARCHAR(100),
+    IN p_Telefon          VARCHAR(20),
+    IN p_Pozisyon         VARCHAR(50),
+    IN p_Maas             DECIMAL(10,2),
+    IN p_IseBaslamaTarihi DATE
+)
+BEGIN
+    INSERT INTO Personel (Ad, Soyad, Email, Telefon, Pozisyon, Maas, IseBaslamaTarihi)
+    VALUES (p_Ad, p_Soyad, p_Email, p_Telefon, p_Pozisyon, p_Maas, p_IseBaslamaTarihi);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Personel WHERE PersonelID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_PersonelGuncelle
+-- Belirtilen personeli günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_PersonelGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_PersonelGuncelle(
+    IN p_PersonelID       INT,
+    IN p_Ad               VARCHAR(50),
+    IN p_Soyad            VARCHAR(50),
+    IN p_Email            VARCHAR(100),
+    IN p_Telefon          VARCHAR(20),
+    IN p_Pozisyon         VARCHAR(50),
+    IN p_Maas             DECIMAL(10,2),
+    IN p_IseBaslamaTarihi DATE,
+    IN p_AktifMi          BOOLEAN
+)
+BEGIN
+    UPDATE Personel
+    SET Ad               = p_Ad,
+        Soyad            = p_Soyad,
+        Email            = p_Email,
+        Telefon          = p_Telefon,
+        Pozisyon         = p_Pozisyon,
+        Maas             = p_Maas,
+        IseBaslamaTarihi = p_IseBaslamaTarihi,
+        AktifMi          = p_AktifMi
+    WHERE PersonelID = p_PersonelID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_PersonelSil
+-- Belirtilen personeli siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_PersonelSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_PersonelSil(
+    IN p_PersonelID INT
+)
+BEGIN
+    DELETE FROM Personel
+    WHERE PersonelID = p_PersonelID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_PersonelleriListele
+-- Tüm personeli listeler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_PersonelleriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_PersonelleriListele()
+BEGIN
+    SELECT
+        PersonelID,
+        Ad,
+        Soyad,
+        Email,
+        Telefon,
+        Pozisyon,
+        Maas,
+        IseBaslamaTarihi,
+        AktifMi
+    FROM Personel
+    ORDER BY PersonelID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- TEDARİKÇİLER TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_TedarikciEkle
+-- Yeni bir tedarikçi ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_TedarikciEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_TedarikciEkle(
+    IN p_TedarikciAdi VARCHAR(200),
+    IN p_YetkiliKisi  VARCHAR(100),
+    IN p_Telefon      VARCHAR(20),
+    IN p_Email        VARCHAR(100),
+    IN p_Adres        TEXT
+)
+BEGIN
+    INSERT INTO Tedarikcilar (TedarikciAdi, YetkiliKisi, Telefon, Email, Adres)
+    VALUES (p_TedarikciAdi, p_YetkiliKisi, p_Telefon, p_Email, p_Adres);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Tedarikcilar WHERE TedarikciID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_TedarikciGuncelle
+-- Belirtilen tedarikçiyi günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_TedarikciGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_TedarikciGuncelle(
+    IN p_TedarikciID  INT,
+    IN p_TedarikciAdi VARCHAR(200),
+    IN p_YetkiliKisi  VARCHAR(100),
+    IN p_Telefon      VARCHAR(20),
+    IN p_Email        VARCHAR(100),
+    IN p_Adres        TEXT
+)
+BEGIN
+    UPDATE Tedarikcilar
+    SET TedarikciAdi = p_TedarikciAdi,
+        YetkiliKisi  = p_YetkiliKisi,
+        Telefon      = p_Telefon,
+        Email        = p_Email,
+        Adres        = p_Adres
+    WHERE TedarikciID = p_TedarikciID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_TedarikciSil
+-- Belirtilen tedarikçiyi siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_TedarikciSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_TedarikciSil(
+    IN p_TedarikciID INT
+)
+BEGIN
+    DELETE FROM Tedarikcilar
+    WHERE TedarikciID = p_TedarikciID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_TedarikcileriListele
+-- Tüm tedarikçileri listeler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_TedarikcileriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_TedarikcileriListele()
+BEGIN
+    SELECT
+        TedarikciID,
+        TedarikciAdi,
+        YetkiliKisi,
+        Telefon,
+        Email,
+        Adres
+    FROM Tedarikcilar
+    ORDER BY TedarikciID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- SİPARİŞLER TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_SiparisEkle
+-- Yeni bir sipariş ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisEkle(
+    IN p_MusteriID  INT,
+    IN p_PersonelID INT,
+    IN p_Durum      VARCHAR(30)
+)
+BEGIN
+    INSERT INTO Siparisler (MusteriID, PersonelID, Durum)
+    VALUES (p_MusteriID, p_PersonelID, IFNULL(p_Durum, 'Beklemede'));
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM Siparisler WHERE SiparisID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisGuncelle
+-- Belirtilen siparişi günceller (durum güncellemesi)
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisGuncelle(
+    IN p_SiparisID INT,
+    IN p_MusteriID INT,
+    IN p_PersonelID INT,
+    IN p_Durum     VARCHAR(30)
+)
+BEGIN
+    UPDATE Siparisler
+    SET MusteriID  = p_MusteriID,
+        PersonelID = p_PersonelID,
+        Durum      = p_Durum
+    WHERE SiparisID = p_SiparisID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisSil
+-- Belirtilen siparişi siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisSil(
+    IN p_SiparisID INT
+)
+BEGIN
+    DELETE FROM Siparisler
+    WHERE SiparisID = p_SiparisID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisleriListele
+-- Tüm siparişleri müşteri ve personel bilgileri ile listeler
+-- Musteriler ve Personel tabloları ile JOIN yapılır
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisleriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisleriListele()
+BEGIN
+    SELECT
+        s.SiparisID,
+        s.MusteriID,
+        CONCAT(m.Ad, ' ', m.Soyad) AS MusteriAdSoyad,
+        s.PersonelID,
+        CONCAT(p.Ad, ' ', p.Soyad) AS PersonelAdSoyad,
+        s.SiparisTarihi,
+        s.ToplamTutar,
+        s.Durum
+    FROM Siparisler s
+    INNER JOIN Musteriler m ON s.MusteriID = m.MusteriID
+    INNER JOIN Personel p ON s.PersonelID = p.PersonelID
+    ORDER BY s.SiparisID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- SİPARİŞ DETAY TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_SiparisDetayEkle
+-- Yeni bir sipariş detayı ekler ve eklenen kaydı döndürür
+-- ToplamFiyat otomatik olarak hesaplanır (Miktar * BirimFiyat)
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisDetayEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisDetayEkle(
+    IN p_SiparisID  INT,
+    IN p_UrunID     INT,
+    IN p_Miktar     INT,
+    IN p_BirimFiyat DECIMAL(10,2)
+)
+BEGIN
+    DECLARE v_ToplamFiyat DECIMAL(12,2);
+
+    -- Toplam fiyatı hesapla
+    SET v_ToplamFiyat = p_Miktar * p_BirimFiyat;
+
+    INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat)
+    VALUES (p_SiparisID, p_UrunID, p_Miktar, p_BirimFiyat, v_ToplamFiyat);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM SiparisDetay WHERE DetayID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisDetayGuncelle
+-- Belirtilen sipariş detayını günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisDetayGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisDetayGuncelle(
+    IN p_DetayID    INT,
+    IN p_SiparisID  INT,
+    IN p_UrunID     INT,
+    IN p_Miktar     INT,
+    IN p_BirimFiyat DECIMAL(10,2)
+)
+BEGIN
+    DECLARE v_ToplamFiyat DECIMAL(12,2);
+    SET v_ToplamFiyat = p_Miktar * p_BirimFiyat;
+
+    UPDATE SiparisDetay
+    SET SiparisID  = p_SiparisID,
+        UrunID     = p_UrunID,
+        Miktar     = p_Miktar,
+        BirimFiyat = p_BirimFiyat,
+        ToplamFiyat = v_ToplamFiyat
+    WHERE DetayID = p_DetayID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisDetaySil
+-- Belirtilen sipariş detayını siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisDetaySil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisDetaySil(
+    IN p_DetayID INT
+)
+BEGIN
+    DELETE FROM SiparisDetay
+    WHERE DetayID = p_DetayID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisDetaylariListele
+-- Tüm sipariş detaylarını ürün adı ile listeler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisDetaylariListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisDetaylariListele()
+BEGIN
+    SELECT
+        sd.DetayID,
+        sd.SiparisID,
+        sd.UrunID,
+        u.UrunAdi,
+        sd.Miktar,
+        sd.BirimFiyat,
+        sd.ToplamFiyat
+    FROM SiparisDetay sd
+    INNER JOIN Urunler u ON sd.UrunID = u.UrunID
+    ORDER BY sd.DetayID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- STOK HAREKETLERİ TABLOSU SAKLI YORDAMLARI
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_StokHareketiEkle
+-- Yeni bir stok hareketi ekler ve eklenen kaydı döndürür
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_StokHareketiEkle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_StokHareketiEkle(
+    IN p_UrunID      INT,
+    IN p_TedarikciID INT,
+    IN p_HareketTipi VARCHAR(20),
+    IN p_Miktar      INT,
+    IN p_Aciklama    TEXT
+)
+BEGIN
+    INSERT INTO StokHareketleri (UrunID, TedarikciID, HareketTipi, Miktar, Aciklama)
+    VALUES (p_UrunID, p_TedarikciID, p_HareketTipi, p_Miktar, p_Aciklama);
+
+    -- Eklenen kaydı döndür
+    SELECT * FROM StokHareketleri WHERE HareketID = LAST_INSERT_ID();
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_StokHareketiGuncelle
+-- Belirtilen stok hareketini günceller
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_StokHareketiGuncelle;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_StokHareketiGuncelle(
+    IN p_HareketID   INT,
+    IN p_UrunID      INT,
+    IN p_TedarikciID INT,
+    IN p_HareketTipi VARCHAR(20),
+    IN p_Miktar      INT,
+    IN p_Aciklama    TEXT
+)
+BEGIN
+    UPDATE StokHareketleri
+    SET UrunID      = p_UrunID,
+        TedarikciID = p_TedarikciID,
+        HareketTipi = p_HareketTipi,
+        Miktar      = p_Miktar,
+        Aciklama    = p_Aciklama
+    WHERE HareketID = p_HareketID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_StokHareketiSil
+-- Belirtilen stok hareketini siler
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_StokHareketiSil;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_StokHareketiSil(
+    IN p_HareketID INT
+)
+BEGIN
+    DELETE FROM StokHareketleri
+    WHERE HareketID = p_HareketID;
+
+    SELECT ROW_COUNT() AS EtkilenenSatir;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_StokHareketleriListele
+-- Tüm stok hareketlerini ürün ve tedarikçi adları ile listeler
+-- Urunler ve Tedarikcilar tabloları ile JOIN yapılır
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_StokHareketleriListele;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_StokHareketleriListele()
+BEGIN
+    SELECT
+        sh.HareketID,
+        sh.UrunID,
+        u.UrunAdi,
+        sh.TedarikciID,
+        t.TedarikciAdi,
+        sh.HareketTipi,
+        sh.Miktar,
+        sh.HareketTarihi,
+        sh.Aciklama
+    FROM StokHareketleri sh
+    INNER JOIN Urunler u ON sh.UrunID = u.UrunID
+    LEFT JOIN Tedarikcilar t ON sh.TedarikciID = t.TedarikciID
+    ORDER BY sh.HareketID DESC;
+END$$
+
+DELIMITER ;
+
+-- ************************************************************
+-- EK SAKLI YORDAMLAR (DASHBOARD, STOK, SİPARİŞ DETAY)
+-- ************************************************************
+
+-- ============================================================
+-- SP: sp_DashboardIstatistik
+-- Dashboard için özet istatistikleri döndürür:
+--   - ToplamUrun: Aktif ürün sayısı
+--   - ToplamMusteri: Toplam müşteri sayısı
+--   - ToplamSiparis: Toplam sipariş sayısı
+--   - ToplamGelir: Teslim edilen siparişlerin toplam tutarı
+--   - BekleyenSiparis: Beklemede olan sipariş sayısı
+--   - DusukStokUrun: Stoku 10'un altında olan ürün sayısı
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_DashboardIstatistik;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_DashboardIstatistik()
+BEGIN
+    SELECT
+        -- Aktif ürün sayısı
+        (SELECT COUNT(*) FROM Urunler WHERE AktifMi = TRUE) AS ToplamUrun,
+
+        -- Toplam müşteri sayısı
+        (SELECT COUNT(*) FROM Musteriler) AS ToplamMusteri,
+
+        -- Toplam sipariş sayısı
+        (SELECT COUNT(*) FROM Siparisler) AS ToplamSiparis,
+
+        -- Teslim edilen siparişlerin toplam geliri
+        (SELECT IFNULL(SUM(ToplamTutar), 0) FROM Siparisler WHERE Durum = 'TeslimEdildi') AS ToplamGelir,
+
+        -- Beklemedeki sipariş sayısı
+        (SELECT COUNT(*) FROM Siparisler WHERE Durum = 'Beklemede') AS BekleyenSiparis,
+
+        -- Stoku 10'un altında olan ürün sayısı
+        (
+            SELECT COUNT(*)
+            FROM Urunler u
+            WHERE u.AktifMi = TRUE
+              AND IFNULL(
+                  (SELECT SUM(CASE WHEN sh.HareketTipi IN ('Giris','Iade') THEN sh.Miktar ELSE 0 END) -
+                          SUM(CASE WHEN sh.HareketTipi = 'Cikis' THEN sh.Miktar ELSE 0 END)
+                   FROM StokHareketleri sh WHERE sh.UrunID = u.UrunID),
+                  0
+              ) &lt; 10
+        ) AS DusukStokUrun;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_UrunStokDurumu
+-- Tüm aktif ürünlerin stok durumunu gösterir
+-- Her ürün için: UrunID, UrunAdi, KategoriAdi, Fiyat, StokMiktari
+-- StokMiktari: Giriş + İade toplamından Çıkış toplamı çıkarılır
+-- Hareketi olmayan ürünler 0 stok ile gösterilir (LEFT JOIN)
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_UrunStokDurumu;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_UrunStokDurumu()
+BEGIN
+    SELECT
+        u.UrunID,
+        u.UrunAdi,
+        k.KategoriAdi,
+        u.Fiyat,
+        IFNULL(
+            SUM(CASE WHEN sh.HareketTipi IN ('Giris', 'Iade') THEN sh.Miktar ELSE 0 END) -
+            SUM(CASE WHEN sh.HareketTipi = 'Cikis' THEN sh.Miktar ELSE 0 END),
+            0
+        ) AS StokMiktari
+    FROM Urunler u
+    INNER JOIN Kategoriler k ON u.KategoriID = k.KategoriID
+    LEFT JOIN StokHareketleri sh ON u.UrunID = sh.UrunID
+    WHERE u.AktifMi = TRUE
+    GROUP BY u.UrunID, u.UrunAdi, k.KategoriAdi, u.Fiyat
+    ORDER BY StokMiktari ASC;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisDetayGetir
+-- Belirtilen siparişin tüm detaylarını ürün adı ile getirir
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisDetayGetir;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisDetayGetir(
+    IN p_SiparisID INT
+)
+BEGIN
+    SELECT
+        sd.DetayID,
+        sd.SiparisID,
+        sd.UrunID,
+        u.UrunAdi,
+        sd.Miktar,
+        sd.BirimFiyat,
+        sd.ToplamFiyat
+    FROM SiparisDetay sd
+    INNER JOIN Urunler u ON sd.UrunID = u.UrunID
+    WHERE sd.SiparisID = p_SiparisID
+    ORDER BY sd.DetayID;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- SP: sp_SiparisGuncelleToplam
+-- Belirtilen siparişin ToplamTutar alanını yeniden hesaplar
+-- SiparisDetay tablosundaki ToplamFiyat alanlarının toplamı
+-- ============================================================
+DROP PROCEDURE IF EXISTS sp_SiparisGuncelleToplam;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_SiparisGuncelleToplam(
+    IN p_SiparisID INT
+)
+BEGIN
+    UPDATE Siparisler
+    SET ToplamTutar = (
+        SELECT IFNULL(SUM(ToplamFiyat), 0)
+        FROM SiparisDetay
+        WHERE SiparisID = p_SiparisID
+    )
+    WHERE SiparisID = p_SiparisID;
+
+    -- Güncellenmiş siparişi döndür
+    SELECT SiparisID, ToplamTutar
+    FROM Siparisler
+    WHERE SiparisID = p_SiparisID;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- Tüm saklı yordamlar başarıyla oluşturuldu!
+-- ============================================================
+SELECT 'Tüm saklı yordamlar (Stored Procedures) başarıyla oluşturuldu!' AS Mesaj;
+</code></pre>
+
+            <h3>3.3. Kullanıcı Tanımlı Fonksiyonlar (03_functions.sql)</h3>
+            <pre><code>-- ============================================================
+-- GS STORE - GALATASARAY FAN MAĞAZASI VERİTABANI
+-- Dosya: 03_functions.sql
+-- Açıklama: Kullanıcı tanımlı fonksiyonlar (UDF)
+-- Tarih: 2026-05-31
+-- ============================================================
+
+USE gsstore;
+
+-- Fonksiyon oluşturma izni için güvenlik ayarı
+SET GLOBAL log_bin_trust_function_creators = 1;
+
+-- ============================================================
+-- FONKSİYON 1: fn_StokMiktariGetir
+-- Belirtilen ürünün güncel stok miktarını hesaplar
+-- Giriş ve iade hareketlerini toplar, çıkışları çıkarır
+-- Hareket yoksa 0 döndürür
+-- ============================================================
+DROP FUNCTION IF EXISTS fn_StokMiktariGetir;
+
+DELIMITER $$
+
+CREATE FUNCTION fn_StokMiktariGetir(p_UrunID INT)
+RETURNS INT
+READS SQL DATA
+DETERMINISTIC
+COMMENT 'Belirtilen ürünün güncel stok miktarını hesaplar'
+BEGIN
+    DECLARE v_StokMiktari INT;
+
+    SELECT IFNULL(
+        SUM(CASE WHEN HareketTipi IN ('Giris', 'Iade') THEN Miktar ELSE 0 END) -
+        SUM(CASE WHEN HareketTipi = 'Cikis' THEN Miktar ELSE 0 END),
+        0
+    )
+    INTO v_StokMiktari
+    FROM StokHareketleri
+    WHERE UrunID = p_UrunID;
+
+    RETURN v_StokMiktari;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- FONKSİYON 2: fn_MusteriToplamHarcama
+-- Belirtilen müşterinin toplam harcama tutarını hesaplar
+-- İptal edilen siparişler hariç tutulur
+-- Sipariş yoksa 0 döndürür
+-- ============================================================
+DROP FUNCTION IF EXISTS fn_MusteriToplamHarcama;
+
+DELIMITER $$
+
+CREATE FUNCTION fn_MusteriToplamHarcama(p_MusteriID INT)
+RETURNS DECIMAL(12,2)
+READS SQL DATA
+DETERMINISTIC
+COMMENT 'Belirtilen müşterinin toplam harcama tutarını hesaplar'
+BEGIN
+    DECLARE v_ToplamHarcama DECIMAL(12,2);
+
+    SELECT IFNULL(SUM(ToplamTutar), 0)
+    INTO v_ToplamHarcama
+    FROM Siparisler
+    WHERE MusteriID = p_MusteriID
+      AND Durum != 'IptalEdildi';
+
+    RETURN v_ToplamHarcama;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- Fonksiyonlar başarıyla oluşturuldu!
+-- ============================================================
+SELECT 'Kullanıcı tanımlı fonksiyonlar başarıyla oluşturuldu!' AS Mesaj;
+</code></pre>
+
+            <h3>3.4. Tetikleyiciler - Triggers (04_triggers.sql)</h3>
+            <pre><code>-- ============================================================
+-- GS STORE - GALATASARAY FAN MAĞAZASI VERİTABANI
+-- Dosya: 04_triggers.sql
+-- Açıklama: Tetikleyiciler (Triggers)
+-- Tarih: 2026-05-31
+-- ============================================================
+
+USE gsstore;
+
+-- ============================================================
+-- TETİKLEYİCİ 1: trg_SiparisDetay_AfterInsert
+-- SiparisDetay tablosuna yeni kayıt eklendiğinde:
+--   1. StokHareketleri tablosuna otomatik 'Cikis' kaydı oluşturur
+--   2. Siparişin ToplamTutar alanını yeniden hesaplayıp günceller
+-- ============================================================
+DROP TRIGGER IF EXISTS trg_SiparisDetay_AfterInsert;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_SiparisDetay_AfterInsert
+AFTER INSERT ON SiparisDetay
+FOR EACH ROW
+BEGIN
+    -- 1. Stok çıkış hareketi oluştur
+    INSERT INTO StokHareketleri (UrunID, TedarikciID, HareketTipi, Miktar, Aciklama)
+    VALUES (
+        NEW.UrunID,
+        NULL,
+        'Cikis',
+        NEW.Miktar,
+        CONCAT('Sipariş #', NEW.SiparisID, ' için otomatik stok çıkışı')
+    );
+
+    -- 2. Siparişin toplam tutarını yeniden hesapla ve güncelle
+    UPDATE Siparisler
+    SET ToplamTutar = (
+        SELECT IFNULL(SUM(ToplamFiyat), 0)
+        FROM SiparisDetay
+        WHERE SiparisID = NEW.SiparisID
+    )
+    WHERE SiparisID = NEW.SiparisID;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- TETİKLEYİCİ 2: trg_SiparisDetay_AfterDelete
+-- SiparisDetay tablosundan kayıt silindiğinde:
+--   1. StokHareketleri tablosuna otomatik 'Iade' kaydı oluşturur
+--   2. Siparişin ToplamTutar alanını yeniden hesaplayıp günceller
+-- ============================================================
+DROP TRIGGER IF EXISTS trg_SiparisDetay_AfterDelete;
+
+DELIMITER $$
+
+CREATE TRIGGER trg_SiparisDetay_AfterDelete
+AFTER DELETE ON SiparisDetay
+FOR EACH ROW
+BEGIN
+    -- 1. Stok iade hareketi oluştur
+    INSERT INTO StokHareketleri (UrunID, TedarikciID, HareketTipi, Miktar, Aciklama)
+    VALUES (
+        OLD.UrunID,
+        NULL,
+        'Iade',
+        OLD.Miktar,
+        CONCAT('Sipariş #', OLD.SiparisID, ' detay silme - otomatik stok iadesi')
+    );
+
+    -- 2. Siparişin toplam tutarını yeniden hesapla ve güncelle
+    UPDATE Siparisler
+    SET ToplamTutar = (
+        SELECT IFNULL(SUM(ToplamFiyat), 0)
+        FROM SiparisDetay
+        WHERE SiparisID = OLD.SiparisID
+    )
+    WHERE SiparisID = OLD.SiparisID;
+END$$
+
+DELIMITER ;
+
+-- ============================================================
+-- Tetikleyiciler başarıyla oluşturuldu!
+-- ============================================================
+SELECT 'Tetikleyiciler (Triggers) başarıyla oluşturuldu!' AS Mesaj;
+</code></pre>
+
+            <h3>3.5. Örnek Veri Seti (05_sample_data.sql)</h3>
+            <pre><code>-- ============================================================
+-- GS STORE - GALATASARAY FAN MAĞAZASI VERİTABANI
+-- Dosya: 05_sample_data.sql
+-- Açıklama: Örnek (test) verilerin eklenmesi
+-- Tarih: 2026-05-31
+-- ============================================================
+
+USE gsstore;
+
+-- ************************************************************
+-- 1. KATEGORİLER (6 satır)
+-- Galatasaray mağazası ürün kategorileri
+-- ************************************************************
+INSERT INTO Kategoriler (KategoriAdi, Aciklama) VALUES
+('Formalar',             'Galatasaray iç saha, deplasman ve üçüncü formalar'),
+('Eşofman & Antrenman',  'Eşofman takımları, antrenman kıyafetleri ve spor giyim'),
+('Atkı & Bere',          'Galatasaray atkıları, bereleri ve şapkalar'),
+('Aksesuar',             'Anahtarlık, bardak, çanta ve diğer aksesuarlar'),
+('Çocuk Ürünleri',       'Çocuklara özel forma setleri ve ürünler'),
+('Ev & Yaşam',           'Yastık, havlu, kupa ve ev dekorasyon ürünleri');
+
+-- ************************************************************
+-- 2. ÜRÜNLER (18 satır)
+-- Gerçekçi Galatasaray ürünleri, güncel fiyatlar
+-- ************************************************************
+INSERT INTO Urunler (UrunAdi, KategoriID, Fiyat, Beden, Renk, Aciklama, GorselURL) VALUES
+-- Formalar (KategoriID = 1)
+('2024-2025 İç Saha Forması',       1,  899.90, 'M',   'Sarı-Kırmızı',  'Galatasaray 2024-2025 sezonu resmi iç saha forması', '/images/forma_ic_saha.jpg'),
+('2024-2025 İç Saha Forması',       1,  899.90, 'L',   'Sarı-Kırmızı',  'Galatasaray 2024-2025 sezonu resmi iç saha forması', '/images/forma_ic_saha.jpg'),
+('2024-2025 Deplasman Forması',     1, 1049.90, 'M',   'Turuncu',        'Galatasaray 2024-2025 sezonu deplasman forması',      '/images/forma_deplasman.jpg'),
+('2024-2025 Üçüncü Forma',         1, 1099.90, 'L',   'Siyah',          'Galatasaray 2024-2025 sezonu üçüncü forma',           '/images/forma_ucuncu.jpg'),
+('2024-2025 Kaleci Forması',        1,  949.90, 'L',   'Yeşil',          'Galatasaray 2024-2025 sezonu kaleci forması',          '/images/forma_kaleci.jpg'),
+
+-- Eşofman & Antrenman (KategoriID = 2)
+('Antrenman T-Shirt',               2,  449.90, 'M',   'Sarı',           'Galatasaray resmi antrenman tişörtü',                 '/images/antrenman_tshirt.jpg'),
+('Eşofman Takımı',                  2, 1299.90, 'L',   'Siyah-Sarı',     'Galatasaray resmi eşofman takımı',                    '/images/esofman_takim.jpg'),
+('Yağmurluk',                       2,  699.90, 'XL',  'Siyah',          'Galatasaray rüzgarlık / yağmurluk',                   '/images/yagmurluk.jpg'),
+
+-- Atkı & Bere (KategoriID = 3)
+('Galatasaray Atkısı',              3,  149.90, NULL,  'Sarı-Kırmızı',  'Galatasaray taraftar atkısı, örgü',                   '/images/atki.jpg'),
+('Galatasaray Beresi',              3,  129.90, NULL,  'Sarı-Kırmızı',  'Galatasaray kışlık bere',                             '/images/bere.jpg'),
+('Galatasaray Şapka',               3,   99.90, NULL,  'Sarı',           'Galatasaray beyzbol şapkası',                         '/images/sapka.jpg'),
+
+-- Aksesuar (KategoriID = 4)
+('Galatasaray Bardak',              4,   69.90, NULL,  'Sarı-Kırmızı',  'Galatasaray logolu seramik kupa bardak',               '/images/bardak.jpg'),
+('Galatasaray Anahtarlık',          4,   49.90, NULL,  'Sarı-Kırmızı',  'Galatasaray metal anahtarlık',                         '/images/anahtarlik.jpg'),
+('Galatasaray Çanta',               4,  349.90, NULL,  'Siyah-Sarı',     'Galatasaray spor sırt çantası',                       '/images/canta.jpg'),
+
+-- Çocuk Ürünleri (KategoriID = 5)
+('Çocuk Forma Seti',                5,  699.90, '8-9', 'Sarı-Kırmızı',  'Galatasaray çocuk forma + şort seti',                 '/images/cocuk_forma.jpg'),
+('Çocuk Eşofman Takımı',            5,  599.90, '10-11','Siyah-Sarı',    'Galatasaray çocuk eşofman takımı',                    '/images/cocuk_esofman.jpg'),
+
+-- Ev & Yaşam (KategoriID = 6)
+('Galatasaray Yastık',              6,  199.90, NULL,  'Sarı-Kırmızı',  'Galatasaray logolu dekoratif yastık',                  '/images/yastik.jpg'),
+('Galatasaray Havlu',               6,  249.90, NULL,  'Sarı-Kırmızı',  'Galatasaray plaj / banyo havlusu',                     '/images/havlu.jpg');
+
+-- ************************************************************
+-- 3. MÜŞTERİLER (8 satır)
+-- Türk isimleri ile gerçekçi müşteri verileri
+-- ************************************************************
+INSERT INTO Musteriler (Ad, Soyad, Email, Telefon, Adres) VALUES
+('Ahmet',    'Yılmaz',    'ahmet.yilmaz@email.com',    '0532 111 2233', 'Beşiktaş, İstanbul'),
+('Mehmet',   'Kaya',      'mehmet.kaya@email.com',      '0533 222 3344', 'Kadıköy, İstanbul'),
+('Ayşe',     'Demir',     'ayse.demir@email.com',       '0534 333 4455', 'Şişli, İstanbul'),
+('Fatma',    'Çelik',     'fatma.celik@email.com',      '0535 444 5566', 'Bakırköy, İstanbul'),
+('Ali',      'Öztürk',    'ali.ozturk@email.com',       '0536 555 6677', 'Sarıyer, İstanbul'),
+('Zeynep',   'Arslan',    'zeynep.arslan@email.com',    '0537 666 7788', 'Beyoğlu, İstanbul'),
+('Hasan',    'Koç',       'hasan.koc@email.com',        '0538 777 8899', 'Mecidiyeköy, İstanbul'),
+('Elif',     'Şahin',     'elif.sahin@email.com',       '0539 888 9900', 'Taksim, İstanbul');
+
+-- ************************************************************
+-- 4. PERSONEL (4 satır)
+-- Mağaza çalışanları
+-- ************************************************************
+INSERT INTO Personel (Ad, Soyad, Email, Telefon, Pozisyon, Maas, IseBaslamaTarihi) VALUES
+('Burak',    'Yıldırım',  'burak.yildirim@gsstore.com',  '0541 100 1001', 'Mağaza Müdürü',    45000.00, '2020-03-15'),
+('Seda',     'Aydın',     'seda.aydin@gsstore.com',      '0542 200 2002', 'Satış Danışmanı',   28000.00, '2021-06-01'),
+('Emre',     'Polat',     'emre.polat@gsstore.com',      '0543 300 3003', 'Kasiyer',           25000.00, '2022-01-10'),
+('Deniz',    'Aksoy',     'deniz.aksoy@gsstore.com',     '0544 400 4004', 'Depocu',            26000.00, '2021-09-20');
+
+-- ************************************************************
+-- 5. TEDARİKÇİLER (4 satır)
+-- Ürün tedarikçileri
+-- ************************************************************
+INSERT INTO Tedarikcilar (TedarikciAdi, YetkiliKisi, Telefon, Email, Adres) VALUES
+('Nike Türkiye',           'John Smith',        '0212 555 0001', 'nike.turkey@nike.com',          'Maslak, Sarıyer, İstanbul'),
+('Puma Türkiye',           'Markus Weber',      '0212 555 0002', 'puma.turkey@puma.com',          'Levent, Beşiktaş, İstanbul'),
+('Anadolu Tekstil A.Ş.',  'Hüseyin Korkmaz',   '0212 555 0003', 'info@anadolutekstil.com.tr',    'Merter, Güngören, İstanbul'),
+('Yıldız Promosyon Ltd.', 'Selma Ertürk',      '0212 555 0004', 'info@yildizpromosyon.com.tr',   'Bayrampaşa, İstanbul');
+
+-- ************************************************************
+-- 6. STOK HAREKETLERİ - İlk stok girişleri (Tüm ürünler)
+-- Her ürün için başlangıç stok girişi (HareketTipi = 'Giris')
+-- ************************************************************
+INSERT INTO StokHareketleri (UrunID, TedarikciID, HareketTipi, Miktar, Aciklama) VALUES
+-- Formalar - Nike tedarikçisinden (TedarikciID = 1)
+(1,  1, 'Giris', 150, 'İç saha forması M beden - sezon başı stok girişi'),
+(2,  1, 'Giris', 120, 'İç saha forması L beden - sezon başı stok girişi'),
+(3,  1, 'Giris', 100, 'Deplasman forması - sezon başı stok girişi'),
+(4,  1, 'Giris',  80, 'Üçüncü forma - sezon başı stok girişi'),
+(5,  1, 'Giris',  60, 'Kaleci forması - sezon başı stok girişi'),
+
+-- Eşofman & Antrenman - Puma tedarikçisinden (TedarikciID = 2)
+(6,  2, 'Giris', 100, 'Antrenman tişört - sezon başı stok girişi'),
+(7,  2, 'Giris',  80, 'Eşofman takımı - sezon başı stok girişi'),
+(8,  2, 'Giris',  70, 'Yağmurluk - sezon başı stok girişi'),
+
+-- Atkı & Bere - Anadolu Tekstil (TedarikciID = 3)
+(9,  3, 'Giris', 200, 'Taraftar atkısı - sezon başı stok girişi'),
+(10, 3, 'Giris', 150, 'Bere - sezon başı stok girişi'),
+(11, 3, 'Giris', 120, 'Şapka - sezon başı stok girişi'),
+
+-- Aksesuar - Yıldız Promosyon (TedarikciID = 4)
+(12, 4, 'Giris', 200, 'Bardak - sezon başı stok girişi'),
+(13, 4, 'Giris', 300, 'Anahtarlık - sezon başı stok girişi'),
+(14, 4, 'Giris', 100, 'Çanta - sezon başı stok girişi'),
+
+-- Çocuk Ürünleri - Nike (TedarikciID = 1)
+(15, 1, 'Giris',  90, 'Çocuk forma seti - sezon başı stok girişi'),
+(16, 2, 'Giris',  70, 'Çocuk eşofman - sezon başı stok girişi'),
+
+-- Ev & Yaşam - Anadolu Tekstil (TedarikciID = 3)
+(17, 3, 'Giris', 100, 'Yastık - sezon başı stok girişi'),
+(18, 3, 'Giris',  80, 'Havlu - sezon başı stok girişi');
+
+-- ************************************************************
+-- 7. SİPARİŞLER (6 satır)
+-- Farklı durumlarda örnek siparişler
+-- ************************************************************
+INSERT INTO Siparisler (MusteriID, PersonelID, SiparisTarihi, ToplamTutar, Durum) VALUES
+(1, 2, '2026-05-01 10:30:00', 0, 'Beklemede'),
+(2, 2, '2026-05-05 14:15:00', 0, 'Hazirlaniyor'),
+(3, 3, '2026-05-10 11:00:00', 0, 'Kargoda'),
+(4, 2, '2026-05-15 16:45:00', 0, 'TeslimEdildi'),
+(5, 3, '2026-05-20 09:20:00', 0, 'TeslimEdildi'),
+(6, 2, '2026-05-25 13:00:00', 0, 'IptalEdildi');
+
+-- ************************************************************
+-- 8. SİPARİŞ DETAYLARI
+-- Her sipariş için 2-3 ürün
+-- NOT: trg_SiparisDetay_AfterInsert tetikleyicisi otomatik olarak:
+--   1. StokHareketleri tablosuna 'Cikis' kaydı ekleyecek
+--   2. Siparisler.ToplamTutar alanını güncelleyecek
+-- ************************************************************
+
+-- Sipariş 1 (Ahmet Yılmaz - Beklemede): İç saha forması + Atkı
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(1, 1, 1,  899.90,  899.90),
+(1, 9, 2,  149.90,  299.80);
+
+-- Sipariş 2 (Mehmet Kaya - Hazırlanıyor): Deplasman forması + Çanta + Anahtarlık
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(2, 3, 1, 1049.90, 1049.90),
+(2, 14, 1, 349.90,  349.90),
+(2, 13, 2,  49.90,   99.80);
+
+-- Sipariş 3 (Ayşe Demir - Kargoda): Çocuk forma seti + Çocuk eşofman
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(3, 15, 1, 699.90, 699.90),
+(3, 16, 1, 599.90, 599.90);
+
+-- Sipariş 4 (Fatma Çelik - Teslim Edildi): Eşofman takımı + Antrenman tişört + Bere
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(4, 7,  1, 1299.90, 1299.90),
+(4, 6,  1,  449.90,  449.90),
+(4, 10, 1,  129.90,  129.90);
+
+-- Sipariş 5 (Ali Öztürk - Teslim Edildi): İç saha forması L + Yastık + Havlu
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(5, 2,  1, 899.90, 899.90),
+(5, 17, 1, 199.90, 199.90),
+(5, 18, 2, 249.90, 499.80);
+
+-- Sipariş 6 (Zeynep Arslan - İptal Edildi): Bardak + Şapka
+INSERT INTO SiparisDetay (SiparisID, UrunID, Miktar, BirimFiyat, ToplamFiyat) VALUES
+(6, 12, 3,  69.90, 209.70),
+(6, 11, 1,  99.90,  99.90);
+
+-- ============================================================
+-- Örnek veriler başarıyla eklendi!
+-- ============================================================
+SELECT 'Tüm örnek veriler başarıyla eklendi!' AS Mesaj;
+
+-- Kontrol sorgusu: Stok durumunu göster
+-- CALL sp_UrunStokDurumu();
+
+-- Kontrol sorgusu: Dashboard istatistiklerini göster
+-- CALL sp_DashboardIstatistik();
+</code></pre>
+        </section>
+
+        <!-- ADIM 4 -->
+        <section id="adim4">
+            <h2>Adım 4: Uygulama Geliştirme ve Mimari</h2>
+            <h3>4.1. N-Katmanlı Mimari Açıklaması</h3>
+            <p>Uygulamamız 3-Katmanlı Mimari (3-Tier/N-Tier) standartlarına sadık kalınarak kodlanmıştır:</p>
+            <ul>
+                <li><strong>Presentation Layer:</strong> public/ klasöründe yer alan HTML, CSS ve vanilla JS.</li>
+                <li><strong>Business Layer:</strong> Express API routes (server/routes/). Gelen parametreleri doğrular ve DAL'a yönlendirir.</li>
+                <li><strong>Data Access Layer (DAL):</strong> server/dal/ klasöründeki JS dosyaları. <strong>Proje kuralı gereğince DAL içinde SADECE "CALL sp_xxx()" stored procedure çağrıları yapılmıştır.</strong> Doğrudan sql SELECT/INSERT kodları bulunmaz.</li>
+            </ul>
+
+            <h3>4.2. Express Sunucu Başlangıç Kodu (server/server.js)</h3>
+            <pre><code>const express = require('express');
+const cors = require('cors');
+const path = require('path');
+
+const app = express();
+const PORT = 3000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Serve static files from 'public' directory
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// API Routes
+app.use('/api/kategoriler', require('./routes/kategoriRoutes'));
+app.use('/api/urunler', require('./routes/urunRoutes'));
+app.use('/api/musteriler', require('./routes/musteriRoutes'));
+app.use('/api/personel', require('./routes/personelRoutes'));
+app.use('/api/tedarikcilar', require('./routes/tedarikciRoutes'));
+app.use('/api/siparisler', require('./routes/siparisRoutes'));
+app.use('/api/stok-hareketleri', require('./routes/stokRoutes'));
+app.use('/api/dashboard', require('./routes/dashboardRoutes'));
+
+// SPA catch-all route
+app.get('*', (req, res) =&gt; {
+  res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
+});
+
+// Start server
+app.listen(PORT, () =&gt; {
+  console.log(`GS Store server http://localhost:${PORT} portunda çalışıyor`);
+});
+</code></pre>
+        </section>
+
+        <!-- ADIM 5 -->
+        <section id="adim5">
+            <h2>Adım 5: Uygulama Kurulumu ve Ekran Görüntüleri Kılavuzu</h2>
+            <h3>5.1. Kurulum ve Çalıştırma Adımları</h3>
+            <ol>
+                <li>Veritabanını database/ altındaki SQL scriptleriyle MySQL'de ayağa kaldırın.</li>
+                <li>Proje ana dizininde <code>npm install</code> komutuyla paketleri kurun.</li>
+                <li><code>npm run dev</code> yazarak sunucuyu başlatın (port 3000).</li>
+                <li>Tarayıcıda <code>http://localhost:3000</code> adresine gidin.</li>
+            </ol>
+
+            <h3>5.2. Ekran Görüntüsü Alanları</h3>
+            <div class="ss-placeholder">Dashboard Sayfası Ekran Görüntüsü Alanı</div>
+            <div class="ss-placeholder">Ürün Yönetimi Sayfası Ekran Görüntüsü Alanı</div>
+            <div class="ss-placeholder">Sipariş Yönetimi Sayfası Ekran Görüntüsü Alanı</div>
+            <div class="ss-placeholder">Stok Yönetimi Sayfası Ekran Görüntüsü Alanı</div>
+        </section>
+
+    </div>
+    <a href="#" class="back-to-top">Yukarı Çık</a>
+</body>
+</html>
